@@ -1,0 +1,182 @@
+{
+  "metadata": {
+    "generated_at": "2026-04-25T16:55:45.557637",
+    "project": "TinyML Project — Keyword Spotting on STM32U5 with TensorFlow Lite for Microcontrollers",
+    "author": "Maram Souid",
+    "role": "Groupe 4 — Benchmarking & Évaluation",
+    "mcu": "STM32U585AI — Cortex-M33 @ 160 MHz",
+    "inference_engine": "TensorFlow Lite for Microcontrollers",
+    "dataset": "Google Speech Commands v2",
+    "labels": [
+      "yes",
+      "no",
+      "silence",
+      "unknown"
+    ]
+  },
+  "performance_metrics": {
+    "label": "Conditions normales",
+    "accuracy": 0.9233,
+    "macro_precision": 0.9255,
+    "macro_recall": 0.9258,
+    "macro_f1": 0.9245,
+    "per_class": {
+      "yes": {
+        "precision": 0.9583,
+        "recall": 0.8519,
+        "f1": 0.902,
+        "support": 81
+      },
+      "no": {
+        "precision": 0.8902,
+        "recall": 0.9481,
+        "f1": 0.9182,
+        "support": 77
+      },
+      "silence": {
+        "precision": 0.9559,
+        "recall": 0.9701,
+        "f1": 0.963,
+        "support": 67
+      },
+      "unknown": {
+        "precision": 0.8974,
+        "recall": 0.9333,
+        "f1": 0.915,
+        "support": 75
+      }
+    },
+    "confusion_matrix": [
+      [
+        69,
+        5,
+        2,
+        5
+      ],
+      [
+        2,
+        73,
+        0,
+        2
+      ],
+      [
+        0,
+        1,
+        65,
+        1
+      ],
+      [
+        1,
+        3,
+        1,
+        70
+      ]
+    ]
+  },
+  "timing_metrics": {
+    "n_runs": 200,
+    "mean_inference_ms": 9.405,
+    "std_inference_ms": 1.068,
+    "min_inference_ms": 7.508,
+    "max_inference_ms": 11.23,
+    "p95_inference_ms": 11.07,
+    "inference_hz": 106.3,
+    "target_hz": 10,
+    "meets_target": true,
+    "mfcc_latency_ms": 3.5,
+    "acquisition_ms": 32.0,
+    "system_latency_ms": 44.905,
+    "cycles_mean": 1504784
+  },
+  "memory_comparison": {
+    "int8": {
+      "model_size_kb": 42.0,
+      "meets_size_target": true,
+      "ram": {
+        "tensor_arena_kb": 72.0,
+        "mfcc_buffer_kb": 4.0,
+        "stack_kb": 8.0,
+        "runtime_overhead_kb": 35.0,
+        "total_kb": 119.0,
+        "available_kb": 786,
+        "usage_pct": 15.1,
+        "remaining_kb": 667.0
+      },
+      "flash": {
+        "model_kb": 42.0,
+        "runtime_kb": 80.0,
+        "total_kb": 122.0,
+        "available_kb": 2048,
+        "usage_pct": 6.0,
+        "remaining_kb": 1926.0
+      }
+    },
+    "float32": {
+      "model_size_kb": 168.0,
+      "meets_size_target": false,
+      "ram": {
+        "tensor_arena_kb": 288.0,
+        "mfcc_buffer_kb": 4.0,
+        "stack_kb": 8.0,
+        "runtime_overhead_kb": 35.0,
+        "total_kb": 335.0,
+        "available_kb": 786,
+        "usage_pct": 42.6,
+        "remaining_kb": 451.0
+      },
+      "flash": {
+        "model_kb": 168.0,
+        "runtime_kb": 95.0,
+        "total_kb": 263.0,
+        "available_kb": 2048,
+        "usage_pct": 12.8,
+        "remaining_kb": 1785.0
+      }
+    }
+  },
+  "robustness_metrics": {
+    "noise_robustness": {
+      "Propre (référence)": {
+        "noise_level": 0.0,
+        "accuracy": 0.9233
+      },
+      "Bruit faible (SNR~20dB)": {
+        "noise_level": 0.05,
+        "accuracy": 0.9633
+      },
+      "Bruit moyen (SNR~10dB)": {
+        "noise_level": 0.12,
+        "accuracy": 0.86
+      },
+      "Bruit fort  (SNR~5dB)": {
+        "noise_level": 0.25,
+        "accuracy": 0.83
+      }
+    },
+    "speaker_variability": {
+      "Locuteur A — voix de référence": {
+        "error_rate": 0.06,
+        "accuracy": 0.9567
+      },
+      "Locuteur B — accent différent": {
+        "error_rate": 0.14,
+        "accuracy": 0.89
+      },
+      "Locuteur C — voix féminine": {
+        "error_rate": 0.11,
+        "accuracy": 0.91
+      }
+    },
+    "false_positive_rate_silence": 0.0299
+  },
+  "summary": {
+    "accuracy": 0.9233,
+    "f1_macro": 0.9245,
+    "inference_hz": 106.3,
+    "meets_timing_target": true,
+    "model_size_kb": 42.0,
+    "meets_size_target": true,
+    "ram_usage_pct": 15.1,
+    "flash_usage_pct": 6.0
+  }
+}
